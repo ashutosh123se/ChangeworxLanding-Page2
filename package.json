@@ -1,0 +1,20 @@
+{
+  "name": "changeworx-landing-page",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Changeworx NLP Workshop Landing Page with Razorpay partial payment and Google Sheets sync",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "googleapis": "^144.0.0",
+    "razorpay": "^2.9.5"
+  },
+  "engines": {
+    "node": ">=20.x"
+  }
+}

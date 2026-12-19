@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ],
+  "routes": [
+    { "src": "/api/public-config", "dest": "/api/public-config.js" },
+    { "src": "/api/enrollments", "dest": "/api/enrollments.js" },
+    { "src": "/api/verify-payment", "dest": "/api/verify-payment.js" },
+    { "src": "/api/payment-failed", "dest": "/api/payment-failed.js" },
+    { "src": "/api/razorpay-webhook", "dest": "/api/razorpay-webhook.js" },
+    { "src": "/api/sync-pending", "dest": "/api/sync-pending.js" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

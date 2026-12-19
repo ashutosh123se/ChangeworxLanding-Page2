@@ -1,6 +1,13 @@
-<!---OTHERS--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changeworx — NLP Toolkit Live Workshop by Amit Pathak</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:#fff;font-family:'Poppins',sans-serif}
 .cwx,.cwx *{box-sizing:border-box!important;margin:0;padding:0}
 .cwx{background:#fff!important;color:#3b3f46!important;font-family:'Poppins',sans-serif!important;font-weight:400!important;line-height:1.7!important;container-type:inline-size;overflow:hidden!important;display:block!important}
 .cwx div,.cwx section,.cwx p,.cwx h1,.cwx h2,.cwx h3,.cwx ul,.cwx li,.cwx span,.cwx a,.cwx details,.cwx summary,.cwx table,.cwx td,.cwx th{background-color:transparent}
@@ -138,14 +145,85 @@ html{scroll-behavior:smooth}
 .cwx .fcard h3{font-size:clamp(20px,2.8cqw,26px)!important;margin-bottom:18px!important;text-align:center!important}
 .cwx .fld{margin-bottom:20px!important}
 .cwx .fld label,.cwx .fld .q{display:block!important;font-weight:600!important;font-size:15.5px!important;color:#111!important;margin-bottom:8px!important;line-height:1.45!important}
-.cwx .fld input[type=text],.cwx .fld input[type=tel],.cwx .fld select{width:100%!important;font-family:'Poppins',sans-serif!important;font-size:16px!important;color:#000!important;background:#fff!important;border:1.5px solid #cfd6de!important;border-radius:8px!important;padding:13px 14px!important;outline:none!important}
+.cwx .fld input[type=text],.cwx .fld input[type=tel],.cwx .fld input[type=email],.cwx .fld select{width:100%!important;font-family:'Poppins',sans-serif!important;font-size:16px!important;color:#000!important;background:#fff!important;border:1.5px solid #cfd6de!important;border-radius:8px!important;padding:13px 14px!important;outline:none!important}
 .cwx .fld input:focus,.cwx .fld select:focus{border-color:#ff2a7a!important;box-shadow:0 0 0 3px rgba(255,42,122,.15)!important}
 .cwx .opts{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
 .cwx .opts label{display:inline-flex!important;align-items:center!important;gap:8px!important;font-weight:500!important;font-size:15.5px!important;margin:0!important;border:1.5px solid #cfd6de!important;border-radius:8px!important;padding:11px 18px!important;cursor:pointer!important;background:#fff!important}
 .cwx .opts input{accent-color:#ff2a7a!important;width:18px!important;height:18px!important;margin:0!important}
-.cwx .fcard button.btn{border:0!important;cursor:pointer!important;width:100%!important;font-family:'Poppins',sans-serif!important}
+.cwx .fcard button.btn{border:0!important;cursor:pointer!important;width:100%!important;font-family:'Poppins',sans-serif!important;transition:transform .15s ease,opacity .15s ease!important}
+.cwx .fcard button.btn:disabled{opacity:.65!important;cursor:not-allowed!important}
 .cwx .fnote{font-size:13px!important;text-align:center!important;margin-top:12px!important;color:#5b616b!important}
+
+/* Responsive Navigation */
+.cwx-nav{position:sticky!important;top:0!important;z-index:990!important;background:rgba(255,255,255,.97)!important;backdrop-filter:blur(8px)!important;border-bottom:1px solid #e6ebf1!important;padding:10px clamp(14px,4vw,40px)!important}
+.cwx-nav-inner{max-width:1080px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}
+.cwx-brand{font-family:'Poppins',sans-serif!important;font-weight:800!important;font-size:18px!important;color:#1f3555!important;text-decoration:none!important;letter-spacing:-.3px!important}
+.cwx-brand span{color:#ff2a7a!important}
+.cwx-links{display:flex!important;align-items:center!important;gap:20px!important;list-style:none!important}
+.cwx-links a{font-size:14px!important;font-weight:600!important;color:#1f3555!important;text-decoration:none!important;white-space:nowrap!important}
+.cwx-links a:hover{color:#ff2a7a!important}
+.cwx-links a.cwx-nav-cta{background:#ff2a7a!important;color:#fff!important;padding:8px 16px!important;border-radius:6px!important}
+.cwx-burger{display:none!important;background:#fff!important;border:1.5px solid #cfd6de!important;border-radius:8px!important;padding:7px 10px!important;cursor:pointer!important;color:#1f3555!important;font-size:18px!important;line-height:1!important}
+@media(max-width:767px){
+  .cwx-burger{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  .cwx-links{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;background:#fff!important;border-bottom:1px solid #e6ebf1!important;flex-direction:column!important;align-items:stretch!important;padding:12px 16px!important;gap:10px!important;box-shadow:0 12px 24px rgba(20,40,70,.1)!important}
+  .cwx-links.open{display:flex!important}
+  .cwx-links a{padding:8px 4px!important;text-align:center!important}
+}
+
+/* Pricing & Payment Summary */
+.cwx .price-box{background:#fdf3e4!important;border:2px solid #f5a623!important;border-radius:12px!important;padding:16px 18px!important;margin:18px 0!important;text-align:left!important}
+.cwx .price-row{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:6px 0!important;font-size:15px!important;border-bottom:1px dashed #e2cfa9!important}
+.cwx .price-row:last-of-type{border-bottom:0!important}
+.cwx .price-row.hl-row{font-weight:700!important;font-size:16.5px!important;color:#ff2a7a!important}
+.cwx .price-note{margin-top:10px!important;font-size:13.5px!important;line-height:1.5!important;color:#3b3f46!important}
+
+/* WhatsApp Group Buttons */
+.cwx .wa-btn,.wa-float{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;background:#25D366!important;color:#fff!important;font-family:'Poppins',sans-serif!important;font-weight:600!important;font-size:15px!important;text-decoration:none!important;padding:13px 24px!important;border-radius:6px!important;box-shadow:0 6px 18px rgba(37,211,102,.32)!important;transition:background .15s ease,transform .15s ease!important;text-align:center!important}
+.cwx .wa-btn:hover,.wa-float:hover{background:#1ebe5d!important;transform:translateY(-1px)!important;color:#fff!important}
+.cwx .wa-btn:active,.wa-float:active{background:#179e4d!important;transform:translateY(0)!important}
+.cwx .wa-btn svg,.wa-float svg{width:20px!important;height:20px!important;flex:none!important;fill:currentColor!important}
+.wa-float{position:fixed!important;right:16px!important;bottom:76px!important;z-index:995!important;border-radius:50px!important;padding:11px 18px!important;font-size:13.5px!important}
+
+/* Status & Error Messages */
+.cwx .err-msg{color:#c62828!important;font-size:13px!important;margin-top:5px!important;font-weight:500!important}
+.cwx .status-banner{border-radius:12px!important;padding:18px!important;margin-top:18px!important;font-size:14.5px!important;line-height:1.6!important}
+.cwx .status-banner.success{background:#eafaf1!important;border:2px solid #22a06b!important;color:#0f5132!important}
+.cwx .status-banner.error{background:#fff0f2!important;border:2px solid #e0463c!important;color:#842029!important}
+.cwx .sum-grid{margin-top:12px!important;background:#fff!important;border-radius:8px!important;padding:12px 14px!important;border:1px solid #cce8d9!important}
+.cwx .sum-item{display:flex!important;justify-content:space-between!important;gap:12px!important;padding:4px 0!important;font-size:13.5px!important;border-bottom:1px solid #f0f4f2!important}
+.cwx .sum-item:last-child{border-bottom:0!important}
+.cwx .retry-btn{margin-top:12px!important;background:#1f3555!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:12px 20px!important;font-family:'Poppins',sans-serif!important;font-weight:600!important;font-size:14.5px!important;cursor:pointer!important;width:100%!important}
+
+/* Extra Mobile / Tablet Breakpoints */
+.cwx .cmp-wrap{width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
+@media(max-width:480px){
+  .cwx .sec{padding:36px 14px!important}
+  .cwx .btn,.cwx .wa-btn{width:100%!important;padding:14px 18px!important}
+  .cwx .opts label{width:100%!important}
+  .cwx .price-row{font-size:14px!important;gap:8px!important}
+  .wa-float span{display:none!important}
+  .wa-float{padding:12px!important;border-radius:50%!important;bottom:72px!important}
+}
+@media(min-width:768px) and (max-width:1024px){
+  .cwx .sec{padding:52px 28px!important}
+}
 </style>
+</head>
+<body>
+<nav class="cwx-nav" aria-label="Primary Navigation">
+  <div class="cwx-nav-inner">
+    <a class="cwx-brand" href="#">Change<span>worx</span></a>
+    <button type="button" class="cwx-burger" id="cwx-menu-toggle" aria-expanded="false" aria-controls="cwx-nav-links" aria-label="Toggle Menu">&#9776;</button>
+    <ul class="cwx-links" id="cwx-nav-links">
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer">WhatsApp Group</a></li>
+      <li><a href="#register" class="cwx-nav-cta">Enroll (₹1,000)</a></li>
+    </ul>
+  </div>
+</nav>
 <div class="cwx">
 <div class="strip">1,00,000+ Students From 18 Countries Have Joined…</div>
 
@@ -226,7 +304,7 @@ html{scroll-behavior:smooth}
 <div class="row cen"><a class="btn" href="#register">Register Now<small>Live Workshop · Jan 27 - 31</small></a></div>
 </div></div>
 
-<div class="sec"><div class="wrap">
+<div class="sec" id="curriculum"><div class="wrap">
 <div class="ctr"><h2>What You'll Learn In The <span class="pk">NLP Toolkit</span></h2><p class="lead">Six practical modules that take you from how the mind works to coaching real change.</p></div>
 <div class="cur">
 <details open><summary><span><small>Module 01</small>How The Mind Works</span></summary><ul><li>Core principles and models of Neuro-Linguistic Programming</li><li>How we create our experiences and internal maps of the world</li><li>How thoughts, language and behaviour connect</li></ul></details>
@@ -252,9 +330,20 @@ html{scroll-behavior:smooth}
 </ul>
 </div>
 <div class="offer ctr">
-<span class="tagp">Your seat</span>
+<span class="tagp">Your seat · Course Fee ₹6,599</span>
 <h3>NLP Toolkit for Coaches &amp; Counsellors</h3>
-<a class="btn full" href="#register">Register Now!<small>Limited to 10 serious learners</small></a>
+<div class="price-box">
+  <div class="price-row"><span>Total Course Fee</span><b>₹6,599</b></div>
+  <div class="price-row hl-row"><span>Initial Registration Payment (Pay Now)</span><span>₹1,000</span></div>
+  <div class="price-row"><span>Remaining Balance (Pay Later)</span><b>₹5,599</b></div>
+</div>
+<a class="btn full" href="#register">Enroll Now · Pay ₹1,000<small>Total Fee ₹6,599 · Limited to 10 serious learners</small></a>
+<div class="row cen" style="margin-top:14px!important">
+  <a class="wa-btn" href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.77L.35 31.5l7.95-2.08A15.42 15.42 0 0 0 16 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.25c-2.46 0-4.88-.66-6.98-1.91l-.5-.3-4.72 1.24 1.26-4.6-.32-.52A12.71 12.71 0 0 1 3.25 16C3.25 8.97 8.97 3.25 16 3.25S28.75 8.97 28.75 16 23.03 28.75 16 28.75zm7.03-9.55c-.38-.19-2.26-1.12-2.61-1.25-.35-.13-.6-.19-.86.19-.25.38-.98 1.25-1.2 1.5-.22.25-.44.29-.82.1-.38-.19-1.61-.59-3.07-1.9-1.13-1.01-1.9-2.26-2.12-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.64.13-.25.06-.48-.03-.67-.1-.19-.86-2.08-1.18-2.85-.31-.75-.63-.65-.86-.66h-.73c-.25 0-.67.1-1.02.48-.35.38-1.33 1.3-1.33 3.17s1.36 3.68 1.55 3.94c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.8.91.29 1.74.25 2.4.15.73-.11 2.26-.92 2.58-1.81.32-.89.32-1.65.22-1.81-.1-.16-.35-.25-.73-.44z"/></svg>
+    <span>Join Our WhatsApp Group</span>
+  </a>
+</div>
 </div>
 </div></div>
 
@@ -287,15 +376,15 @@ html{scroll-behavior:smooth}
 
 <div class="sec"><div class="wrap">
 <div class="ctr"><h2>Is This Course <span class="hl">Right For You?</span></h2></div>
-<table class="cmp"><tr><th>This is for you if…</th><th>It may not be for you if…</th></tr>
+<div class="cmp-wrap"><table class="cmp"><tr><th>This is for you if…</th><th>It may not be for you if…</th></tr>
 <tr><td>You want practical tools, not just theory</td><td>You want a quick fix with no practice</td></tr>
 <tr><td>You are a coach, counsellor or aspiring coach</td><td>You are looking for medical or clinical treatment</td></tr>
 <tr><td>You want to understand people and communicate better</td><td>You aren't willing to apply what you learn</td></tr>
-<tr><td>You want to change thoughts, habits and emotional states</td><td>You expect results without any effort</td></tr></table>
+<tr><td>You want to change thoughts, habits and emotional states</td><td>You expect results without any effort</td></tr></table></div>
 <div class="row cen"><a class="btn" href="#register">Register Now<small>Live Workshop · Jan 27 - 31</small></a></div>
 </div></div>
 
-<div class="sec blue"><div class="wrap">
+<div class="sec blue" id="reviews"><div class="wrap">
 <div class="ctr"><h2>What Our <span class="pk">Students</span> Say</h2></div>
 <div class="tg">
 <div class="t"><span class="st">“</span><p>Just the way Amit makes psychology — a taboo and super intimidating topic — so simplified and fun. The motivation to learn NLP is addictive once you start, and I can ask anything without being labelled stupid.</p><b>Neha</b><span class="r">NLP Practitioner</span></div>
@@ -326,19 +415,29 @@ html{scroll-behavior:smooth}
 </ul>
 <div class="trainer"><p><b>This is a genuine, authentic and high-quality NLP course conducted by one of JUST 4 Licensed NLP Trainers in India.</b> Someone who has spent 26 years' practicing, researching, developing new concepts and travelled worldwide conducting lectures in NLP based Coaching &amp; Therapy work. Author of multiple books in advanced psychotherapy techniques.</p></div>
 
-<form class="fcard" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<form class="fcard" id="cwx-enroll-form" novalidate>
 <h3>Register For The Live Workshop</h3>
-<div class="fld"><label for="cwx-name">What is your name?</label><input type="text" id="cwx-name" name="name" required autocomplete="name"></div>
-<div class="fld"><label for="cwx-phone">Contact number (Whatsapp)?</label><input type="tel" id="cwx-phone" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210"></div>
-<div class="fld"><label for="cwx-role">Are you a Coach/ Counsellor or Therapist or looking to start a serious business in this field?</label>
-<select id="cwx-role" name="profession" required><option value="" selected disabled>Select one</option><option>Coach</option><option>Counsellor</option><option>Therapist</option><option>Looking to start a serious business in this field</option></select></div>
-<div class="fld"><label for="cwx-exp">Since how long are you in this business?</label><input type="text" id="cwx-exp" name="experience" required placeholder="e.g. 3 years"></div>
-<div class="fld"><span class="q">Would you like a business-growth support framework to help you scale up?</span>
-<div class="opts"><label><input type="radio" name="growth_framework" value="Yes" required> Yes</label><label><input type="radio" name="growth_framework" value="No"> No</label></div></div>
-<div class="fld"><span class="q">Are you willing to invest upto Rs 7000 to learn the exact NLP framework for your business?</span>
-<div class="opts"><label><input type="radio" name="invest_rs7000" value="Yes" required> Yes</label><label><input type="radio" name="invest_rs7000" value="No"> No</label></div></div>
-<button type="submit" class="btn full">Submit &amp; Register Now</button>
-<p class="fnote">Live Workshop · January 27 - 31 · 8:30pm onwards</p>
+<div class="fld"><label for="cwx-name">What is your full name? *</label><input type="text" id="cwx-name" name="name" required autocomplete="name" placeholder="e.g. Rahul Sharma"><div class="err-msg" data-err="name"></div></div>
+<div class="fld"><label for="cwx-email">Email Address *</label><input type="email" id="cwx-email" name="email" required autocomplete="email" placeholder="e.g. rahul@example.com"><div class="err-msg" data-err="email"></div></div>
+<div class="fld"><label for="cwx-phone">Contact number (WhatsApp) *</label><input type="tel" id="cwx-phone" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210"><div class="err-msg" data-err="whatsapp"></div></div>
+<div class="fld"><label for="cwx-role">Are you a Coach/ Counsellor or Therapist or looking to start a serious business in this field? *</label>
+<select id="cwx-role" name="profession" required><option value="" selected disabled>Select one</option><option>Coach</option><option>Counsellor</option><option>Therapist</option><option>Looking to start a serious business in this field</option></select><div class="err-msg" data-err="profession"></div></div>
+<div class="fld"><label for="cwx-exp">Since how long are you in this business? *</label><input type="text" id="cwx-exp" name="experience" required placeholder="e.g. 3 years"><div class="err-msg" data-err="experience"></div></div>
+<div class="fld"><span class="q">Would you like a business-growth support framework to help you scale up? *</span>
+<div class="opts"><label><input type="radio" name="growth_framework" value="Yes" required> Yes</label><label><input type="radio" name="growth_framework" value="No"> No</label></div><div class="err-msg" data-err="growth_framework"></div></div>
+<div class="fld"><span class="q">Are you willing to invest ₹6,599 (₹1,000 initial registration + ₹5,599 later) to learn the exact NLP framework for your business? *</span>
+<div class="opts"><label><input type="radio" name="invest_6599" value="Yes" required> Yes</label><label><input type="radio" name="invest_6599" value="No"> No</label></div><div class="err-msg" data-err="invest_6599"></div></div>
+
+<div class="price-box" aria-label="Course Fee and Payment Summary">
+  <div class="price-row"><span>Total Course Fee</span><b>₹6,599</b></div>
+  <div class="price-row hl-row"><span>Pay Now (Initial Registration)</span><span>₹1,000</span></div>
+  <div class="price-row"><span>Pay Later (Remaining Balance)</span><b>₹5,599</b></div>
+  <p class="price-note">To confirm your enrollment, you only need to pay <b>₹1,000</b> as an initial registration amount. The remaining <b>₹5,599</b> can be paid later.</p>
+</div>
+
+<button type="submit" id="cwx-pay-btn" class="btn full">Pay ₹1,000 &amp; Enroll Now</button>
+<div id="cwx-payment-feedback" aria-live="polite"></div>
+<p class="fnote">Live Workshop · January 27 - 31 · 8:30pm onwards · Secure Payment via Razorpay</p>
 </form>
 </div></div>
 
@@ -348,7 +447,7 @@ html{scroll-behavior:smooth}
 <div class="row"><a class="btn navy" href="https://changeworxconsulting.graphy.com/memberships">Explore The 1% Club</a></div>
 </div></div></div>
 
-<div class="sec blue"><div class="wrap">
+<div class="sec blue" id="faq"><div class="wrap">
 <div class="ctr"><h2>Frequently Asked <span class="hl">Questions</span></h2></div>
 <div class="faq">
 <details><summary>Do I need any prior NLP experience?</summary><p>No. The course starts from the fundamentals and suits beginners as well as budding coaches.</p></details>
@@ -358,7 +457,7 @@ html{scroll-behavior:smooth}
 <details><summary>Will it work for coaches and counsellors?</summary><p>Yes — it is built for coaches and counsellors and includes frameworks you can use with clients.</p></details>
 <details><summary>Can I use NLP on myself?</summary><p>Yes. The techniques are designed for personal development first, and then for helping others.</p></details>
 <details><summary>Is this medical or psychological treatment?</summary><p>No. It is an educational programme and does not replace medical or psychological care.</p></details>
-<details><summary>How do I register?</summary><p>Tap any Register Now button and fill in the short application form. Seats are limited to 10 serious learners.</p></details>
+<details><summary>How do I register?</summary><p>Tap any Register Now button, fill in the short application form, and pay the ₹1,000 initial registration fee (total course fee ₹6,599; remaining ₹5,599 payable later). Seats are limited to 10 serious learners.</p></details>
 <details><summary>What is the refund policy?</summary><p>Please read the Refund Policy linked at the bottom of this page before enrolling.</p></details>
 </div>
 </div></div>
@@ -366,10 +465,275 @@ html{scroll-behavior:smooth}
 <div class="sec fin"><div class="wrap ctr">
 <div class="line"></div>
 <h2>Take The First Step <span class="pk">Today</span></h2>
-<p class="lead">Join over 1,00,000 students who chose to change their story with NLP.</p>
-<div class="row cen"><a class="btn" href="#register">Register Now<small>Live Workshop · Jan 27 - 31</small></a></div>
+<p class="lead">Join over 1,00,000 students who chose to change their story with NLP. Total Course Fee ₹6,599 — Reserve your seat today with ₹1,000.</p>
+<div class="row cen">
+  <a class="btn" href="#register">Enroll Now · Pay ₹1,000<small>Live Workshop · Jan 27 - 31 · Fee ₹6,599</small></a>
+  <a class="wa-btn" href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.77L.35 31.5l7.95-2.08A15.42 15.42 0 0 0 16 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.25c-2.46 0-4.88-.66-6.98-1.91l-.5-.3-4.72 1.24 1.26-4.6-.32-.52A12.71 12.71 0 0 1 3.25 16C3.25 8.97 8.97 3.25 16 3.25S28.75 8.97 28.75 16 23.03 28.75 16 28.75zm7.03-9.55c-.38-.19-2.26-1.12-2.61-1.25-.35-.13-.6-.19-.86.19-.25.38-.98 1.25-1.2 1.5-.22.25-.44.29-.82.1-.38-.19-1.61-.59-3.07-1.9-1.13-1.01-1.9-2.26-2.12-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.64.13-.25.06-.48-.03-.67-.1-.19-.86-2.08-1.18-2.85-.31-.75-.63-.65-.86-.66h-.73c-.25 0-.67.1-1.02.48-.35.38-1.33 1.3-1.33 3.17s1.36 3.68 1.55 3.94c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.8.91.29 1.74.25 2.4.15.73-.11 2.26-.92 2.58-1.81.32-.89.32-1.65.22-1.81-.1-.16-.35-.25-.73-.44z"/></svg>
+    <span>Join Our WhatsApp Group</span>
+  </a>
+</div>
 <p class="disc">This programme is for educational purposes only and is not a substitute for medical or psychological treatment. Individual results vary and depend on practice. <a href="https://changeworxconsulting.graphy.com/privacypolicy">Privacy</a> · <a href="https://changeworxconsulting.graphy.com/termsofuse">Terms</a> · <a href="https://changeworxconsulting.graphy.com/refundpolicy">Refund Policy</a></p>
 </div></div>
 
 </div>
-<div class="cwxfix"><span>Live NLP Workshop · <b>Jan 27 - 31</b></span><a href="#register">Register Now</a></div>
+
+<a class="wa-float" href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer" aria-label="Join Our WhatsApp Group">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.77L.35 31.5l7.95-2.08A15.42 15.42 0 0 0 16 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.25c-2.46 0-4.88-.66-6.98-1.91l-.5-.3-4.72 1.24 1.26-4.6-.32-.52A12.71 12.71 0 0 1 3.25 16C3.25 8.97 8.97 3.25 16 3.25S28.75 8.97 28.75 16 23.03 28.75 16 28.75zm7.03-9.55c-.38-.19-2.26-1.12-2.61-1.25-.35-.13-.6-.19-.86.19-.25.38-.98 1.25-1.2 1.5-.22.25-.44.29-.82.1-.38-.19-1.61-.59-3.07-1.9-1.13-1.01-1.9-2.26-2.12-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.64.13-.25.06-.48-.03-.67-.1-.19-.86-2.08-1.18-2.85-.31-.75-.63-.65-.86-.66h-.73c-.25 0-.67.1-1.02.48-.35.38-1.33 1.3-1.33 3.17s1.36 3.68 1.55 3.94c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.8.91.29 1.74.25 2.4.15.73-.11 2.26-.92 2.58-1.81.32-.89.32-1.65.22-1.81-.1-.16-.35-.25-.73-.44z"/></svg>
+  <span>Join Our WhatsApp Group</span>
+</a>
+
+<div class="cwxfix"><span>Live NLP Workshop · Fee ₹6,599 · <b>Pay ₹1,000 Now</b></span><a href="#register">Pay ₹1,000 &amp; Enroll</a></div>
+
+<script>
+(function () {
+  var publicCfg = { whatsappGroupLink: '', razorpayKeyId: '' };
+  var activeEnrollmentId = '';
+  var isProcessing = false;
+
+  // Mobile hamburger menu
+  var burger = document.getElementById('cwx-menu-toggle');
+  var navLinks = document.getElementById('cwx-nav-links');
+  if (burger && navLinks) {
+    burger.addEventListener('click', function () {
+      var opened = navLinks.classList.toggle('open');
+      burger.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Load centralized public configuration (WhatsApp Group URL + Razorpay Key ID)
+  fetch('/api/public-config')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (cfg) {
+      if (!cfg) return;
+      publicCfg = cfg;
+      document.querySelectorAll('[data-whatsapp-link]').forEach(function (el) {
+        if (cfg.whatsappGroupLink && cfg.whatsappGroupLink !== 'WHATSAPP_GROUP_LINK') {
+          el.setAttribute('href', cfg.whatsappGroupLink);
+        }
+      });
+    })
+    .catch(function () {});
+
+  var form = document.getElementById('cwx-enroll-form');
+  var payBtn = document.getElementById('cwx-pay-btn');
+  var feedbackEl = document.getElementById('cwx-payment-feedback');
+
+  function clearErrors() {
+    document.querySelectorAll('[data-err]').forEach(function (el) { el.textContent = ''; });
+  }
+
+  function setFieldError(field, msg) {
+    var el = document.querySelector('[data-err="' + field + '"]');
+    if (el) el.textContent = msg || '';
+  }
+
+  function setProcessing(busy, label) {
+    isProcessing = busy;
+    if (payBtn) {
+      payBtn.disabled = busy;
+      payBtn.textContent = label || 'Pay ₹1,000 & Enroll Now';
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showSuccess(data) {
+    var s = data.summary || {};
+    feedbackEl.innerHTML =
+      '<div class="status-banner success">' +
+      '<strong>' + escapeHtml(data.message) + '</strong>' +
+      '<div class="sum-grid">' +
+      '<div class="sum-item"><span>Enrollment ID</span><b>' + escapeHtml(s.enrollmentId) + '</b></div>' +
+      '<div class="sum-item"><span>Full Name</span><b>' + escapeHtml(s.fullName) + '</b></div>' +
+      '<div class="sum-item"><span>Payment ID</span><b>' + escapeHtml(s.razorpayPaymentId) + '</b></div>' +
+      '<div class="sum-item"><span>Order ID</span><b>' + escapeHtml(s.razorpayOrderId) + '</b></div>' +
+      '<div class="sum-item"><span>Total Course Fee</span><b>₹6,599</b></div>' +
+      '<div class="sum-item"><span>Amount Paid Now</span><b>₹1,000</b></div>' +
+      '<div class="sum-item"><span>Remaining Balance</span><b>₹5,599</b></div>' +
+      '<div class="sum-item"><span>Enrollment Status</span><b>PARTIALLY_PAID</b></div>' +
+      '</div></div>';
+    if (payBtn) {
+      payBtn.disabled = true;
+      payBtn.textContent = 'Enrollment Partially Confirmed (₹1,000 Paid)';
+    }
+  }
+
+  function showError(msg, allowRetry) {
+    var retryHtml = allowRetry
+      ? '<button type="button" class="retry-btn" id="cwx-retry-btn">Retry ₹1,000 Payment</button>'
+      : '';
+    feedbackEl.innerHTML =
+      '<div class="status-banner error"><strong>' + escapeHtml(msg) + '</strong>' + retryHtml + '</div>';
+    var retryBtn = document.getElementById('cwx-retry-btn');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', function () {
+        startEnrollmentAndPayment();
+      });
+    }
+  }
+
+  function collectFormPayload() {
+    var data = new FormData(form);
+    return {
+      enrollmentId: activeEnrollmentId || '',
+      name: (data.get('name') || '').trim(),
+      email: (data.get('email') || '').trim(),
+      whatsapp: (data.get('whatsapp') || '').trim(),
+      profession: data.get('profession') || '',
+      experience: (data.get('experience') || '').trim(),
+      growth_framework: data.get('growth_framework') || '',
+      invest_6599: data.get('invest_6599') || ''
+    };
+  }
+
+  function validateClient(p) {
+    clearErrors();
+    var ok = true;
+    if (!p.name || p.name.length < 2) { setFieldError('name', 'Please enter your full name.'); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email)) { setFieldError('email', 'Please enter a valid email address.'); ok = false; }
+    var digits = p.whatsapp.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) { setFieldError('whatsapp', 'Please enter a valid 10 to 15 digit WhatsApp number.'); ok = false; }
+    if (!p.profession) { setFieldError('profession', 'Please select your profession.'); ok = false; }
+    if (!p.experience) { setFieldError('experience', 'Please enter your experience.'); ok = false; }
+    if (!p.growth_framework) { setFieldError('growth_framework', 'Please select Yes or No.'); ok = false; }
+    if (!p.invest_6599) { setFieldError('invest_6599', 'Please select Yes or No.'); ok = false; }
+    return ok;
+  }
+
+  function notifyPaymentFailure(orderId, paymentId, cancelled, reason) {
+    fetch('/api/payment-failed', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        enrollmentId: activeEnrollmentId,
+        orderId: orderId,
+        paymentId: paymentId || '',
+        cancelled: Boolean(cancelled),
+        reason: reason || ''
+      })
+    }).catch(function () {});
+  }
+
+  function startEnrollmentAndPayment() {
+    if (isProcessing || !form) return;
+    var payload = collectFormPayload();
+    if (!validateClient(payload)) return;
+
+    feedbackEl.innerHTML = '';
+    setProcessing(true, 'Creating enrollment & payment order...');
+
+    fetch('/api/enrollments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        return res.json().then(function (json) { return { ok: res.ok, status: res.status, json: json }; });
+      })
+      .then(function (result) {
+        if (!result.ok) {
+          if (result.json.fieldErrors) {
+            Object.keys(result.json.fieldErrors).forEach(function (k) {
+              setFieldError(k, result.json.fieldErrors[k]);
+            });
+          }
+          setProcessing(false);
+          showError(result.json.error || 'Could not process enrollment.', result.status >= 500);
+          return;
+        }
+
+        var orderData = result.json;
+        activeEnrollmentId = orderData.enrollmentId;
+
+        if (typeof window.Razorpay !== 'function') {
+          setProcessing(false);
+          showError('Razorpay Checkout could not load. Please check your internet connection and retry.', true);
+          return;
+        }
+
+        var rzp = new window.Razorpay({
+          key: orderData.keyId || publicCfg.razorpayKeyId,
+          amount: orderData.amount,
+          currency: orderData.currency || 'INR',
+          name: 'Changeworx',
+          description: orderData.courseName + ' — Initial Registration (₹1,000)',
+          order_id: orderData.orderId,
+          prefill: orderData.prefill || {},
+          notes: { enrollmentId: orderData.enrollmentId },
+          theme: { color: '#ff2a7a' },
+          handler: function (response) {
+            setProcessing(true, 'Verifying payment...');
+            fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                enrollmentId: activeEnrollmentId,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              })
+            })
+              .then(function (vRes) {
+                return vRes.json().then(function (vJson) { return { ok: vRes.ok, json: vJson }; });
+              })
+              .then(function (vResult) {
+                setProcessing(false);
+                if (!vResult.ok || !vResult.json.verified) {
+                  showError(vResult.json.error || 'Payment verification failed.', true);
+                  return;
+                }
+                showSuccess(vResult.json);
+              })
+              .catch(function () {
+                setProcessing(false);
+                showError('Network error while verifying payment. Please retry or contact support.', true);
+              });
+          },
+          modal: {
+            ondismiss: function () {
+              setProcessing(false);
+              notifyPaymentFailure(orderData.orderId, '', true, 'Checkout closed by user');
+              showError('Payment was cancelled before completion. Your form details are saved — click below to retry.', true);
+            }
+          }
+        });
+
+        rzp.on('payment.failed', function (resp) {
+          var errDesc = (resp && resp.error && resp.error.description) || 'Payment failed';
+          var payId = (resp && resp.error && resp.error.metadata && resp.error.metadata.payment_id) || '';
+          setProcessing(false);
+          notifyPaymentFailure(orderData.orderId, payId, false, errDesc);
+          showError('Payment failed: ' + errDesc + '. Your details are saved — please retry.', true);
+        });
+
+        rzp.open();
+      })
+      .catch(function () {
+        setProcessing(false);
+        showError('Unable to reach server. Please check your connection and retry.', true);
+      });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      startEnrollmentAndPayment();
+    });
+  }
+})();
+</script>
+</body>
+</html>
