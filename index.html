@@ -183,7 +183,7 @@ html{scroll-behavior:smooth}
 .cwx .wa-btn:hover,.wa-float:hover{background:#1ebe5d!important;transform:translateY(-1px)!important;color:#fff!important}
 .cwx .wa-btn:active,.wa-float:active{background:#179e4d!important;transform:translateY(0)!important}
 .cwx .wa-btn svg,.wa-float svg{width:20px!important;height:20px!important;flex:none!important;fill:currentColor!important}
-.wa-float{position:fixed!important;right:16px!important;bottom:76px!important;z-index:995!important;border-radius:50px!important;padding:11px 18px!important;font-size:13.5px!important}
+.wa-float{position:fixed!important;right:16px!important;bottom:76px!important;z-index:995!important;border-radius:50px!important;padding:11px 18px!important;font-size:13.5px!important;max-width:calc(100vw - 32px)!important;white-space:nowrap!important}
 
 /* Status & Error Messages */
 .cwx .err-msg{color:#c62828!important;font-size:13px!important;margin-top:5px!important;font-weight:500!important}
@@ -427,13 +427,6 @@ html{scroll-behavior:smooth}
 <div class="opts"><label><input type="radio" name="growth_framework" value="Yes" required> Yes</label><label><input type="radio" name="growth_framework" value="No"> No</label></div><div class="err-msg" data-err="growth_framework"></div></div>
 <div class="fld"><span class="q">Are you willing to invest ₹6,599 (₹1,000 initial registration + ₹5,599 later) to learn the exact NLP framework for your business? *</span>
 <div class="opts"><label><input type="radio" name="invest_6599" value="Yes" required> Yes</label><label><input type="radio" name="invest_6599" value="No"> No</label></div><div class="err-msg" data-err="invest_6599"></div></div>
-
-<div class="price-box" aria-label="Course Fee and Payment Summary">
-  <div class="price-row"><span>Total Course Fee</span><b>₹6,599</b></div>
-  <div class="price-row hl-row"><span>Pay Now (Initial Registration)</span><span>₹1,000</span></div>
-  <div class="price-row"><span>Pay Later (Remaining Balance)</span><b>₹5,599</b></div>
-  <p class="price-note">To confirm your enrollment, you only need to pay <b>₹1,000</b> as an initial registration amount. The remaining <b>₹5,599</b> can be paid later.</p>
-</div>
 
 <button type="submit" id="cwx-pay-btn" class="btn full">Pay ₹1,000 &amp; Enroll Now</button>
 <div id="cwx-payment-feedback" aria-live="polite"></div>
