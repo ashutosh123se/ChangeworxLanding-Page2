@@ -1,11 +1,11 @@
 # Changeworx NLP Workshop Landing Page
 
-Responsive Changeworx landing page with Razorpay partial registration payment (₹1,000 of ₹6,599), WhatsApp Group integration, and Google Sheets automation, ready for Vercel deployment.
+Responsive Changeworx landing page with Razorpay partial registration payment (₹1,000 of ₹6,499), WhatsApp Group integration, and Google Sheets automation, ready for Vercel deployment.
 
 ## Features
 
 - **Preserved Design + Full Mobile Responsiveness**: Responsive navigation drawer, fluid grids, horizontal-scroll-safe comparison table, accessible focus states, and mobile layout across 320px–1440px+.
-- **Updated Pricing**: Total Course Fee **₹6,599**, Initial Registration Payment **₹1,000** (`100000` paise INR), Remaining Balance **₹5,599**.
+- **Updated Pricing**: Total Course Fee **₹6,499**, Initial Registration Payment **₹1,000** (`100000` paise INR), Remaining Balance **₹5,499**.
 - **WhatsApp Group Integration**: Centralized `WHATSAPP_GROUP_LINK` served from `/api/public-config` to all **Join Our WhatsApp Group** CTAs (offer section, pre-footer CTA, nav link, floating button).
 - **Razorpay Partial Payment + Webhooks**: Server-side order creation (`₹1,000`), HMAC-SHA256 checkout signature verification, Razorpay payment fetch validation, duplicate-prevention, failure/cancellation retry without duplicate rows, and idempotent webhook processing (`/api/razorpay-webhook`).
 - **Google Sheets Automation**: Service Account authentication (`Enrollments` worksheet), row-level upsert by `Enrollment ID` (updates in-place on order creation, success, failure, retry, or webhook), and resilient `PENDING_SYNC` retry queue (`/api/sync-pending`).

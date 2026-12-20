@@ -107,7 +107,7 @@ export async function handleVerifyPayment(req, res, deps = {}) {
     verified: true,
     duplicate: Boolean(result.duplicate),
     message:
-      'Congratulations! Your initial registration payment of ₹1,000 has been received successfully. Your enrollment is partially confirmed. The remaining course fee of ₹5,599 can be paid later.',
+      'Congratulations! Your initial registration payment of ₹1,000 has been received successfully. Your enrollment is partially confirmed. The remaining course fee of ₹5,499 can be paid later.',
     summary: {
       enrollmentId: result.enrollment.enrollmentId,
       fullName: result.enrollment.formData.name,

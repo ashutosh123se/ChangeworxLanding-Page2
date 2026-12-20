@@ -14,7 +14,7 @@ process.env.WHATSAPP_GROUP_LINK = 'https://chat.whatsapp.com/testgroup';
 process.env.GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/test_sheet_id/edit';
 process.env.GOOGLE_SHEET_ID = 'test_sheet_id';
 process.env.GOOGLE_SHEET_NAME = 'Enrollments';
-process.env.COURSE_TOTAL_FEE = '6599';
+process.env.COURSE_TOTAL_FEE = '6499';
 process.env.COURSE_INITIAL_PAYMENT = '1000';
 process.env.COURSE_CURRENCY = 'INR';
 
@@ -129,7 +129,7 @@ const VALID_FORM = {
   profession: 'Coach',
   experience: '3 years',
   growth_framework: 'Yes',
-  invest_6599: 'Yes',
+  invest_6499: 'Yes',
 };
 
 describe('Changeworx Landing Page & Integrations', () => {
@@ -145,9 +145,9 @@ describe('Changeworx Landing Page & Integrations', () => {
       '1FvtTAvs_SB-n8EN15Q0mUKSdMFJp78gSYPUmPn4xajQ'
     );
     const pub = getPublicConfig();
-    assert.equal(pub.courseTotalFee, 6599);
+    assert.equal(pub.courseTotalFee, 6499);
     assert.equal(pub.initialPayment, 1000);
-    assert.equal(pub.remainingBalance, 5599);
+    assert.equal(pub.remainingBalance, 5499);
     assert.equal(pub.razorpayKeyId, 'rzp_test_mock123');
     assert.equal(pub.razorpayKeySecret, undefined);
   });
@@ -204,7 +204,7 @@ describe('Changeworx Landing Page & Integrations', () => {
     const verifyData = res2.json();
     assert.equal(verifyData.verified, true);
     assert.equal(verifyData.summary.amountReceived, 1000);
-    assert.equal(verifyData.summary.remainingBalance, 5599);
+    assert.equal(verifyData.summary.remainingBalance, 5499);
     assert.equal(verifyData.summary.enrollmentStatus, 'PARTIALLY_PAID');
 
     // Same single row updated in Google Sheets (no duplicate row)
@@ -390,12 +390,12 @@ describe('Changeworx Landing Page & Integrations', () => {
     assert.equal(healthySheets.rows[1][16], 'PARTIALLY_PAID');
   });
 
-  it('landing HTML contains ₹6,599 pricing, ₹1,000 checkout button, WhatsApp CTA, viewport meta, and zero 7,000 references', () => {
+  it('landing HTML contains ₹6,499 pricing, ₹1,000 checkout button, WhatsApp CTA, viewport meta, and zero 7,000 references', () => {
     const html = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
     assert.ok(html.includes('<meta name="viewport" content="width=device-width, initial-scale=1.0">'));
-    assert.ok(html.includes('₹6,599'));
+    assert.ok(html.includes('₹6,499'));
     assert.ok(html.includes('₹1,000'));
-    assert.ok(html.includes('₹5,599'));
+    assert.ok(html.includes('₹5,499'));
     assert.ok(html.includes('Pay ₹1,000 &amp; Enroll Now'));
     assert.ok(html.includes('Join Our WhatsApp Group'));
     assert.equal(/7,?000/.test(html), false, 'Old ₹7,000 reference found in index.html');
