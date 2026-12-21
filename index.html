@@ -208,6 +208,25 @@ html{scroll-behavior:smooth}
 @media(min-width:768px) and (max-width:1024px){
   .cwx .sec{padding:52px 28px!important}
 }
+
+/* Welcome Enroll Now Popup */
+.cwx-modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+.cwx-modal-bg.open{opacity:1;visibility:visible}
+.cwx-modal{position:relative;width:100%;max-width:440px;background:#fff;border-radius:18px;padding:30px 24px 26px;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,.28);border:1px solid #f4dce6;font-family:'Poppins',sans-serif;transform:translateY(14px) scale(.97);transition:transform .22s ease}
+.cwx-modal-bg.open .cwx-modal{transform:translateY(0) scale(1)}
+.cwx-modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f3f4f6;color:#374151;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cwx-modal-close:hover{background:#e5e7eb}
+.cwx-modal-tag{display:inline-block;background:#fff0f6;color:#ff2a7a;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.cwx-modal h3{margin:0 0 8px;font-size:22px;line-height:1.3;color:#1f3555;font-weight:800}
+.cwx-modal p{margin:0 0 18px;font-size:14px;line-height:1.6;color:#4b5563}
+.cwx-modal-price{background:#fdf8fa;border:1px solid #f4dce6;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:14px;color:#1f2937}
+.cwx-modal-price b{color:#ff2a7a}
+.cwx-modal-actions{display:flex;flex-direction:column;gap:10px}
+.cwx-modal-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:14px 20px;border-radius:10px;background:#ff2a7a;color:#fff;font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:700;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(255,42,122,.28)}
+.cwx-modal-cta:hover{background:#e61e6b}
+.cwx-modal-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 18px;border-radius:10px;background:#25D366;color:#fff;font-family:'Poppins',sans-serif;font-size:14.5px;font-weight:600;text-decoration:none}
+.cwx-modal-wa:hover{background:#1ebe5d}
+.cwx-modal-wa svg{width:18px;height:18px;fill:currentColor;flex:none}
 </style>
 </head>
 <body>
@@ -476,6 +495,23 @@ html{scroll-behavior:smooth}
   <span>Join Our WhatsApp Group</span>
 </a>
 
+<div class="cwx-modal-bg" id="cwx-welcome-modal" role="dialog" aria-modal="true" aria-labelledby="cwx-modal-title">
+  <div class="cwx-modal">
+    <button type="button" class="cwx-modal-close" id="cwx-modal-close" aria-label="Close popup">&times;</button>
+    <div class="cwx-modal-tag">Limited to 10 Serious Learners</div>
+    <h3 id="cwx-modal-title">Reserve Your Seat for the Live NLP Workshop</h3>
+    <p>January 27 – 31 · 8:30pm onwards · Live with Amit Pathak</p>
+    <div class="cwx-modal-price">Total Fee <b>₹6,499</b> · Pay only <b>₹1,000</b> now (₹5,499 later)</div>
+    <div class="cwx-modal-actions">
+      <a href="#register" class="cwx-modal-cta" id="cwx-modal-enroll">Enroll Now</a>
+      <a href="#" class="cwx-modal-wa" data-whatsapp-link target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.77L.35 31.5l7.95-2.08A15.42 15.42 0 0 0 16 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.25c-2.46 0-4.88-.66-6.98-1.91l-.5-.3-4.72 1.24 1.26-4.6-.32-.52A12.71 12.71 0 0 1 3.25 16C3.25 8.97 8.97 3.25 16 3.25S28.75 8.97 28.75 16 23.03 28.75 16 28.75zm7.03-9.55c-.38-.19-2.26-1.12-2.61-1.25-.35-.13-.6-.19-.86.19-.25.38-.98 1.25-1.2 1.5-.22.25-.44.29-.82.1-.38-.19-1.61-.59-3.07-1.9-1.13-1.01-1.9-2.26-2.12-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.64.13-.25.06-.48-.03-.67-.1-.19-.86-2.08-1.18-2.85-.31-.75-.63-.65-.86-.66h-.73c-.25 0-.67.1-1.02.48-.35.38-1.33 1.3-1.33 3.17s1.36 3.68 1.55 3.94c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.8.91.29 1.74.25 2.4.15.73-.11 2.26-.92 2.58-1.81.32-.89.32-1.65.22-1.81-.1-.16-.35-.25-.73-.44z"/></svg>
+        <span>Join Our WhatsApp Group</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <div class="cwxfix"><span>Live NLP Workshop · Fee ₹6,499 · <b>Pay ₹1,000 Now</b></span><a href="#register">Pay ₹1,000 &amp; Enroll</a></div>
 
 <script>
@@ -666,6 +702,25 @@ html{scroll-behavior:smooth}
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       startEnrollmentAndPayment();
+    });
+  }
+
+  // Welcome Enroll Now popup shown on every page open/reload
+  var welcomeModal = document.getElementById('cwx-welcome-modal');
+  var modalClose = document.getElementById('cwx-modal-close');
+  var modalEnroll = document.getElementById('cwx-modal-enroll');
+  function closeWelcomeModal() {
+    if (welcomeModal) welcomeModal.classList.remove('open');
+  }
+  if (welcomeModal) {
+    setTimeout(function () { welcomeModal.classList.add('open'); }, 250);
+    if (modalClose) modalClose.addEventListener('click', closeWelcomeModal);
+    if (modalEnroll) modalEnroll.addEventListener('click', closeWelcomeModal);
+    welcomeModal.addEventListener('click', function (e) {
+      if (e.target === welcomeModal) closeWelcomeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeWelcomeModal();
     });
   }
 })();
