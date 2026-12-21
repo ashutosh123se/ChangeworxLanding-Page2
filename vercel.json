@@ -18,6 +18,7 @@
     { "src": "/api/payment-failed", "dest": "/api/payment-failed.js" },
     { "src": "/api/razorpay-webhook", "dest": "/api/razorpay-webhook.js" },
     { "src": "/api/sync-pending", "dest": "/api/sync-pending.js" },
+    { "src": "/payment(\\.html)?$", "dest": "/payment.html" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }

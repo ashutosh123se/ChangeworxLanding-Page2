@@ -38,6 +38,14 @@ export function createAppServer() {
       return res.end(html);
     }
 
+    if (urlPath === '/payment' || urlPath === '/payment.html') {
+      const payPath = path.join(__dirname, 'payment.html');
+      const payHtml = fs.readFileSync(payPath, 'utf8');
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return res.end(payHtml);
+    }
+
     res.statusCode = 404;
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.end('Not found');

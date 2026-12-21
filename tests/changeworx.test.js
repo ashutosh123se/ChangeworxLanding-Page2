@@ -390,15 +390,23 @@ describe('Changeworx Landing Page & Integrations', () => {
     assert.equal(healthySheets.rows[1][16], 'PARTIALLY_PAID');
   });
 
-  it('landing HTML contains ₹6,499 pricing, ₹1,000 checkout button, WhatsApp CTA, viewport meta, and zero 7,000 references', () => {
+  it('landing & payment HTML contain ₹6,499 pricing, ₹1,000 checkout button, WhatsApp CTA, viewport meta, and zero 7,000 references', () => {
     const html = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+    const payHtml = fs.readFileSync(path.join(process.cwd(), 'payment.html'), 'utf8');
     assert.ok(html.includes('<meta name="viewport" content="width=device-width, initial-scale=1.0">'));
     assert.ok(html.includes('₹6,499'));
     assert.ok(html.includes('₹1,000'));
     assert.ok(html.includes('₹5,499'));
-    assert.ok(html.includes('Pay ₹1,000 &amp; Enroll Now'));
+    assert.ok(html.includes('Submit &amp; Continue'));
+    assert.ok(html.includes('/payment.html?id='));
     assert.ok(html.includes('Join Our WhatsApp Group'));
     assert.equal(/7,?000/.test(html), false, 'Old ₹7,000 reference found in index.html');
+    assert.ok(payHtml.includes('<meta name="viewport" content="width=device-width, initial-scale=1.0">'));
+    assert.ok(payHtml.includes('Pay ₹1,000 Now'));
+    assert.ok(payHtml.includes('Join Our WhatsApp Group'));
+    assert.ok(payHtml.includes('₹6,499'));
+    assert.ok(payHtml.includes('₹5,499'));
+    assert.equal(/7,?000/.test(payHtml), false, 'Old ₹7,000 reference found in payment.html');
     assert.equal(verifyCheckoutSignature({ orderId: 'o', paymentId: 'p', signature: 'bad', keySecret: 's' }), false);
     assert.equal(verifyWebhookSignature('body', 'bad', 's'), false);
   });

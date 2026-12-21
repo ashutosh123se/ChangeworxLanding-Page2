@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Your Registration — Changeworx NLP Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(180deg,#fff3f8 0%,#ffffff 100%);
+    color:#1f2937;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+  }
+  .card{
+    width:100%;
+    max-width:540px;
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 18px 50px rgba(31,53,85,.12);
+    border:1px solid #f4dce6;
+    padding:32px 26px;
+    text-align:center;
+  }
+  .brand{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:#ff2a7a;
+    margin-bottom:8px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#eafaf1;
+    color:#0f5132;
+    border:1px solid #a3e4c2;
+    font-size:13px;
+    font-weight:600;
+    padding:7px 14px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+  h1{
+    margin:0 0 8px;
+    font-size:24px;
+    line-height:1.3;
+    color:#1f3555;
+    font-weight:800;
+  }
+  .sub{
+    margin:0 0 20px;
+    font-size:14.5px;
+    line-height:1.6;
+    color:#4b5563;
+  }
+  .id-pill{
+    display:inline-block;
+    background:#f3f4f6;
+    color:#374151;
+    font-size:12.5px;
+    font-weight:600;
+    padding:5px 12px;
+    border-radius:8px;
+    margin-bottom:18px;
+  }
+  .price-box{
+    background:#fdf8fa;
+    border:1px solid #f4dce6;
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:22px;
+    text-align:left;
+  }
+  .price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:6px 0;
+    font-size:14.5px;
+    border-bottom:1px dashed #e5d5dc;
+  }
+  .price-row:last-child{border-bottom:0}
+  .price-row.hl{
+    font-weight:700;
+    font-size:16px;
+    color:#ff2a7a;
+  }
+  .actions{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .btn-pay,.btn-wa{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:15px 22px;
+    border-radius:10px;
+    font-family:'Poppins',sans-serif;
+    font-size:15.5px;
+    font-weight:700;
+    text-decoration:none;
+    border:0;
+    cursor:pointer;
+    transition:transform .15s ease,opacity .15s ease,background .15s ease;
+  }
+  .btn-pay{
+    background:#ff2a7a;
+    color:#fff;
+    box-shadow:0 8px 20px rgba(255,42,122,.28);
+  }
+  .btn-pay:hover{background:#e61e6b;transform:translateY(-1px)}
+  .btn-pay:disabled{opacity:.65;cursor:not-allowed;transform:none}
+  .btn-wa{
+    background:#25D366;
+    color:#fff;
+    box-shadow:0 8px 20px rgba(37,211,102,.28);
+  }
+  .btn-wa:hover{background:#1ebe5d;transform:translateY(-1px)}
+  .btn-wa svg{width:20px;height:20px;fill:currentColor;flex:none}
+  .note{
+    margin:14px 0 0;
+    font-size:12.5px;
+    color:#6b7280;
+    line-height:1.5;
+  }
+  .status-banner{
+    border-radius:12px;
+    padding:16px;
+    margin-top:16px;
+    font-size:14px;
+    line-height:1.6;
+    text-align:left;
+  }
+  .status-banner.success{
+    background:#eafaf1;
+    border:2px solid #22a06b;
+    color:#0f5132;
+  }
+  .status-banner.error{
+    background:#fff0f2;
+    border:2px solid #e0463c;
+    color:#842029;
+  }
+  .sum-grid{
+    margin-top:12px;
+    background:#fff;
+    border-radius:8px;
+    padding:10px 12px;
+    border:1px solid #cce8d9;
+  }
+  .sum-item{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:4px 0;
+    font-size:13px;
+    border-bottom:1px solid #f0f4f2;
+  }
+  .sum-item:last-child{border-bottom:0}
+  .back{
+    display:inline-block;
+    margin-top:20px;
+    font-size:13.5px;
+    font-weight:600;
+    color:#1f3555;
+    text-decoration:none;
+  }
+  .back:hover{text-decoration:underline}
+  @media(max-width:480px){
+    .card{padding:24px 18px}
+    h1{font-size:21px}
+    .btn-pay,.btn-wa{font-size:14.5px;padding:14px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">Changeworx · Live NLP Workshop</div>
+  <div class="badge">&#10003; Registration details saved</div>
+  <h1 id="cwx-heading">One Last Step to Confirm Your Seat</h1>
+  <p class="sub" id="cwx-subtitle">
+    Your form has been submitted successfully. You can now join our WhatsApp group and complete your ₹1,000 initial registration payment below.
+  </p>
+
+  <div class="id-pill" id="cwx-id-pill" style="display:none"></div>
+
+  <div class="price-box">
+    <div class="price-row"><span>Total Course Fee</span><b>₹6,499</b></div>
+    <div class="price-row hl"><span>Initial Registration Payment</span><span>₹1,000</span></div>
+    <div class="price-row"><span>Remaining Balance (pay later)</span><b>₹5,499</b></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" id="cwx-pay-btn" class="btn-pay">Pay ₹1,000 Now</button>
+    <a id="cwx-wa-btn" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.77L.35 31.5l7.95-2.08A15.42 15.42 0 0 0 16 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.25c-2.46 0-4.88-.66-6.98-1.91l-.5-.3-4.72 1.24 1.26-4.6-.32-.52A12.71 12.71 0 0 1 3.25 16C3.25 8.97 8.97 3.25 16 3.25S28.75 8.97 28.75 16 23.03 28.75 16 28.75zm7.03-9.55c-.38-.19-2.26-1.12-2.61-1.25-.35-.13-.6-.19-.86.19-.25.38-.98 1.25-1.2 1.5-.22.25-.44.29-.82.1-.38-.19-1.61-.59-3.07-1.9-1.13-1.01-1.9-2.26-2.12-2.64-.22-.38-.02-.59.17-.78.17-.17.38-.44.57-.66.19-.22.25-.38.38-.64.13-.25.06-.48-.03-.67-.1-.19-.86-2.08-1.18-2.85-.31-.75-.63-.65-.86-.66h-.73c-.25 0-.67.1-1.02.48-.35.38-1.33 1.3-1.33 3.17s1.36 3.68 1.55 3.94c.19.25 2.68 4.09 6.49 5.73.91.39 1.62.63 2.17.8.91.29 1.74.25 2.4.15.73-.11 2.26-.92 2.58-1.81.32-.89.32-1.65.22-1.81-.1-.16-.35-.25-.73-.44z"/></svg>
+      <span>Join Our WhatsApp Group</span>
+    </a>
+  </div>
+
+  <div id="cwx-feedback" aria-live="polite"></div>
+
+  <p class="note">
+    Live Workshop · January 27 - 31 · 8:30pm onwards · Secure Payment via Razorpay
+  </p>
+  <a class="back" href="/">&larr; Back to workshop page</a>
+</div>
+
+<script>
+(function () {
+  var publicCfg = { whatsappGroupLink: '', razorpayKeyId: '' };
+  var payBtn = document.getElementById('cwx-pay-btn');
+  var waBtn = document.getElementById('cwx-wa-btn');
+  var feedbackEl = document.getElementById('cwx-feedback');
+  var headingEl = document.getElementById('cwx-heading');
+  var idPill = document.getElementById('cwx-id-pill');
+  var params = new URLSearchParams(window.location.search);
+  var queryId = params.get('id') || '';
+  var saved = null;
+
+  try {
+    var raw = sessionStorage.getItem('cwx_pending_enrollment');
+    if (raw) saved = JSON.parse(raw);
+  } catch (e) {
+    saved = null;
+  }
+
+  var activeEnrollmentId = (saved && saved.enrollmentId) || queryId || '';
+  if (activeEnrollmentId) {
+    idPill.style.display = 'inline-block';
+    idPill.textContent = 'Enrollment ID: ' + activeEnrollmentId;
+  }
+  if (saved && saved.prefill && saved.prefill.name) {
+    headingEl.textContent = 'Thank You, ' + saved.prefill.name.split(' ')[0] + '!';
+  }
+
+  function applyWhatsappLink(url) {
+    if (url && /^https?:\/\//i.test(url)) {
+      waBtn.href = url;
+    } else {
+      waBtn.href = '#';
+      waBtn.addEventListener('click', function (e) {
+        if (waBtn.getAttribute('href') === '#') {
+          e.preventDefault();
+          alert('WhatsApp group link is being updated. Please check back shortly.');
+        }
+      });
+    }
+  }
+
+  fetch('/api/public-config')
+    .then(function (r) { return r.json(); })
+    .then(function (cfg) {
+      publicCfg = cfg || publicCfg;
+      applyWhatsappLink(publicCfg.whatsappGroupLink);
+    })
+    .catch(function () {
+      applyWhatsappLink('');
+    });
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showError(msg) {
+    feedbackEl.innerHTML = '<div class="status-banner error"><strong>' + escapeHtml(msg) + '</strong></div>';
+  }
+
+  function showSuccess(data) {
+    var s = data.summary || {};
+    feedbackEl.innerHTML =
+      '<div class="status-banner success">' +
+      '<strong>' + escapeHtml(data.message) + '</strong>' +
+      '<div class="sum-grid">' +
+      '<div class="sum-item"><span>Enrollment ID</span><b>' + escapeHtml(s.enrollmentId) + '</b></div>' +
+      '<div class="sum-item"><span>Full Name</span><b>' + escapeHtml(s.fullName) + '</b></div>' +
+      '<div class="sum-item"><span>Payment ID</span><b>' + escapeHtml(s.razorpayPaymentId) + '</b></div>' +
+      '<div class="sum-item"><span>Order ID</span><b>' + escapeHtml(s.razorpayOrderId) + '</b></div>' +
+      '<div class="sum-item"><span>Total Course Fee</span><b>₹6,499</b></div>' +
+      '<div class="sum-item"><span>Amount Paid Now</span><b>₹1,000</b></div>' +
+      '<div class="sum-item"><span>Remaining Balance</span><b>₹5,499</b></div>' +
+      '<div class="sum-item"><span>Enrollment Status</span><b>PARTIALLY_PAID</b></div>' +
+      '</div></div>';
+    payBtn.disabled = true;
+    payBtn.textContent = 'Payment Completed (₹1,000 Paid)';
+    try { sessionStorage.removeItem('cwx_pending_enrollment'); } catch (e) {}
+  }
+
+  function notifyFailure(orderId, paymentId, cancelled, reason) {
+    fetch('/api/payment-failed', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        enrollmentId: activeEnrollmentId,
+        orderId: orderId,
+        paymentId: paymentId || '',
+        cancelled: Boolean(cancelled),
+        reason: reason || ''
+      })
+    }).catch(function () {});
+  }
+
+  function openCheckout(orderData) {
+    if (typeof window.Razorpay !== 'function') {
+      payBtn.disabled = false;
+      payBtn.textContent = 'Pay ₹1,000 Now';
+      showError('Razorpay Checkout could not load. Please check your internet connection and retry.');
+      return;
+    }
+
+    var rzp = new window.Razorpay({
+      key: orderData.keyId || publicCfg.razorpayKeyId,
+      amount: orderData.amount || 100000,
+      currency: orderData.currency || 'INR',
+      name: 'Changeworx',
+      description: (orderData.courseName || 'Live NLP Workshop') + ' — Initial Registration (₹1,000)',
+      order_id: orderData.orderId,
+      prefill: orderData.prefill || {},
+      notes: { enrollmentId: orderData.enrollmentId },
+      theme: { color: '#ff2a7a' },
+      handler: function (response) {
+        payBtn.disabled = true;
+        payBtn.textContent = 'Verifying payment...';
+        fetch('/api/verify-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            enrollmentId: orderData.enrollmentId,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature
+          })
+        })
+          .then(function (vRes) {
+            return vRes.json().then(function (vJson) { return { ok: vRes.ok, json: vJson }; });
+          })
+          .then(function (vResult) {
+            if (!vResult.ok || !vResult.json.verified) {
+              payBtn.disabled = false;
+              payBtn.textContent = 'Retry ₹1,000 Payment';
+              showError(vResult.json.error || 'Payment verification failed. Please retry.');
+              return;
+            }
+            showSuccess(vResult.json);
+          })
+          .catch(function () {
+            payBtn.disabled = false;
+            payBtn.textContent = 'Retry ₹1,000 Payment';
+            showError('Network error while verifying payment. Please retry or contact support.');
+          });
+      },
+      modal: {
+        ondismiss: function () {
+          payBtn.disabled = false;
+          payBtn.textContent = 'Pay ₹1,000 Now';
+          notifyFailure(orderData.orderId, '', true, 'Checkout closed by user');
+          showError('Payment was cancelled before completion. Your registration details are saved — click Pay ₹1,000 Now whenever you are ready.');
+        }
+      }
+    });
+
+    rzp.on('payment.failed', function (resp) {
+      var errDesc = (resp && resp.error && resp.error.description) || 'Payment failed';
+      var payId = (resp && resp.error && resp.error.metadata && resp.error.metadata.payment_id) || '';
+      payBtn.disabled = false;
+      payBtn.textContent = 'Retry ₹1,000 Payment';
+      notifyFailure(orderData.orderId, payId, false, errDesc);
+      showError('Payment failed: ' + errDesc + '. Your details are saved — please retry.');
+    });
+
+    rzp.open();
+  }
+
+  payBtn.addEventListener('click', function () {
+    feedbackEl.innerHTML = '';
+    if (saved && saved.orderId) {
+      payBtn.disabled = true;
+      payBtn.textContent = 'Opening Razorpay...';
+      openCheckout(saved);
+      return;
+    }
+    showError('Please submit the registration form first so we can generate your payment order.');
+  });
+})();
+</script>
+</body>
+</html>
