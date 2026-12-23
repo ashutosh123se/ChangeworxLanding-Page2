@@ -229,6 +229,33 @@ html{scroll-behavior:smooth}
 .cwx-modal-wa:hover{background:#1ebe5d}
 .cwx-modal-wa svg{width:18px;height:18px;fill:currentColor;flex:none}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '610964130771144');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=610964130771144&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script>
+/* Meta Pixel: track clicks on every button/CTA except WhatsApp buttons */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest && e.target.closest('button, .btn, .btn-pay, .cwx-nav-cta, .cwx-modal-cta, input[type="submit"]');
+  if (!el || typeof fbq !== 'function') return;
+  if (el.matches('[data-whatsapp-link], .wa-btn, .wa-float, .cwx-modal-wa, .btn-wa, #cwx-wa-btn')) return;
+  var label = (el.textContent || el.value || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+  fbq('trackCustom', 'ButtonClick', { button_text: label, button_id: el.id || '' });
+}, true);
+</script>
 </head>
 <body>
 <nav class="cwx-nav" aria-label="Primary Navigation">
